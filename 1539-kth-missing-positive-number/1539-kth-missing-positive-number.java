@@ -1,27 +1,22 @@
 class Solution {
     public int findKthPositive(int[] arr, int k) {
-      int positive,count=0;
-      int j=0,i,ele=1;
-      positive=Math.abs(arr[arr.length-1]-arr.length);
-
-      
-    if(positive<k){
-        return arr[arr.length-1]+(k-positive);
-      }
-      for(i=1;i<arr[arr.length-1];i++){
-        if(arr[j]==i){
-            j++;
-            continue;
+        if(arr[arr.length-1]==arr.length){
+            return arr[arr.length-1]+k;
         }
-        else{
-            count++;
-            ele=i;
-            if(count==k){
-                break;
+        int low=0,high=arr.length-1;
+          
+        while(low<=high){
+            int mid=low+(high-low)/2;
+           
+            if((arr[mid]-(mid+1))<k){
+                low=mid+1;
             }
+            else{
+                high=mid-1;
+            }
+        
         }
-      }
-    
-      return ele;
+
+        return low+k;
     }
 }
