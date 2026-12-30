@@ -15,9 +15,7 @@ class Solution {
         }
 
         l.add(candidates[index]);
-        target-=candidates[index];
-        combination(candidates,list,l,index,target);
-        target+=candidates[index];
+        combination(candidates,list,l,index,target-candidates[index]);
         l.remove(l.size()-1);
         index+=1;
         combination(candidates,list,l,index,target);
