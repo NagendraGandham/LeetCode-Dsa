@@ -18,23 +18,21 @@ class Solution {
         if(root==null){
             return 0;
         }
-        int[] a={root.val};
-        find(root,a);
-        return a[0];
+        int[] max={root.val};
+        maxPath(root,max);
+        return max[0];
+
     }
-    
-    int find(TreeNode root,int[] a){
+    public int maxPath(TreeNode root,int[] max){
         if(root==null){
             return 0;
         }
-
-        int left=root.val+find(root.left,a);
-        int right=root.val+find(root.right,a);
-        int path=left+right-root.val;
-        if(path>a[0]){
-            a[0]=path;
+        int left=maxPath(root.left,max);
+        int right=maxPath(root.right,max);
+        if(max[0]<left+right+root.val){
+            max[0]=left+right+root.val;
         }
-        return Math.max(Math.max(left,right),0);
+        return Math.max(0,Math.max(left,right)+root.val);
 
     }
 }
